@@ -1,13 +1,22 @@
-name: Hello GitHub Action
+name: Multiple Commands
 on:
   push:
     branch:
       - main
+
 jobs:
-  hello-gaction:
-    runs-on: ubuntu-latest
-    
+  multi-cmd:
+    runs-on: ubuntu:latest
+
     steps:
-      - name: Hello GitHub
+      - name: Username
         run: |
-          echo "Hello, GitHub Actions!"
+          whoami
+
+      - name: Current Dir
+        run: |
+          pwd
+
+      - name: List files
+        run: |
+          ls -al
