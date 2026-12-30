@@ -1,0 +1,13 @@
+name: Hello GitHub Action
+on:
+  push:
+    branch:
+      - main
+jobs:
+  hello-gaction:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Hello GitHub
+        run: |
+          echo "Hello, GitHub Actions!"
