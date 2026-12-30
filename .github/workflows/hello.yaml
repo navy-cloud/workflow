@@ -6,7 +6,7 @@ on:
 
 jobs:
   multi-cmd:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
 
     steps:
       - name: Username
