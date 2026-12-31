@@ -6,7 +6,8 @@ on:
   pull_request:
     branches:
       - main
-    types: [opened]
+    types:
+      - opened
   workflow_dispatch:
     inputs:
       environment:
@@ -24,4 +25,4 @@ jobs:
       - name: Manual Workflow
         run: |
           echo "Manual workflow working"
-          echo "Environment: ${{ github.event.inputs.environment }}"
+          echo "Environment: ${{ inputs.environment }}"
