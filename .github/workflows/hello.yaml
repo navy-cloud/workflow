@@ -24,5 +24,4 @@ jobs:
       - name: Manual Workflow
         run: |
           echo "Manual workflow working"
-        run: |
           echo "Environment: ${{ inputs.environment }}"
