@@ -3,8 +3,8 @@ on:
   push:
     branches:
       - main
-  env:
-    APP_NAME: Env-Test # Workflow scope
+env:
+  APP_NAME: Env-Test # Workflow scope
 
 jobs:
   environment-variable:
