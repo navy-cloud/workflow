@@ -1,26 +1,29 @@
-name: Multiple Commands
+name: Multiple Jobs
 on:
   push:
     branches:
       - main
-
 jobs:
-  multi-cmd:
-    runs-on: ubuntu-slim
+  first-job:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: First Job
+        run: |
+          echo "This if first job"
+  
+  second-job:
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Username
+      - name: Second Job
         run: |
-          whoami
+          echo "This is second job"
 
-      - name: Current Dir
-        run: |
-          pwd
+  third-job:
+    runs-on: ubuntu-latest
 
-      - name: List files
+    steps:
+      - name: Third Job
         run: |
-          ls -al
-      
-      - name: Done
-        run: |
-          echo "Done"
+          echo "This is third job"
