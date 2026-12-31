@@ -4,13 +4,13 @@ on:
     branches:
       - main
   env:
-    APP_NAME: Env Test # Workflow scope
+    APP_NAME: Env-Test # Workflow scope
 
 jobs:
   environment-variable:
     runs-on: ubuntu-latest
     env:
-      ENVIRONMENT: Job Environment # Job scope
+      ENVIRONMENT: Job-Environment # Job scope
 
     steps:
       - name: Display Environment
