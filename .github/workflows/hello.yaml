@@ -24,4 +24,4 @@ jobs:
       - name: Manual Workflow
         run: |
           echo "Manual workflow working"
-          echo "Environment: ${{ inputs.environment }}"
+          echo "Environment: ${{ github.event.inputs.environment }}"
