@@ -1,28 +1,22 @@
-name: Workflow Trigger
+name: Environment Variable
 on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
-    types:
-      - opened
-  workflow_dispatch:
-    inputs:
-      environment:
-         description: Start Workflow
-         type: choice
-         required: true
-         options:
-          - development
+  env:
+    APP_NAME: Env Test # Workflow scope
 
 jobs:
-  workflow-trigger:
+  environment-variable:
     runs-on: ubuntu-latest
+    env:
+      ENVIRONMENT: Job Environment # Job scope
 
     steps:
-      - name: Manual Workflow
+      - name: Display Environment
+        env:
+          VERSION: 1.0  # Step scope
         run: |
-          echo "Manual workflow working"
-          echo "Environment: ${{ inputs.environment }}"
+          echo "${APP_NAME}"
+          echo "${ENVIRONMENT}"
+          echo "${VERSION}"
