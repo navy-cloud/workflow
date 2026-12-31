@@ -1,29 +1,28 @@
-name: Multiple Jobs
+name: Workflow Trigger
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      environment:
+         description: Start Workflow
+         type: choice
+         required: true
+         options:
+          - development
+
 jobs:
-  first-job:
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: First Job
-        run: |
-          echo "This if first job"
-  
-  second-job:
+  workflow-trigger:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Second Job
+      - name: Manual Workflow
         run: |
-          echo "This is second job"
-
-  third-job:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Third Job
+          echo "Manual workflow working"
         run: |
-          echo "This is third job"
+          echo "Environment: ${{ inputs.environment }}"
